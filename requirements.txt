@@ -1,0 +1,17 @@
+fastapi
+uvicorn
+pandas
+langgraph==0.2.55
+langchain==0.3.7
+langchain-groq==0.2.1
+langchain-google-genai==2.0.5
+langchain-huggingface
+chromadb==0.4.24
+sentence-transformers
+mlflow
+tabulate
+folium
+geopy
+pydantic
+python-dotenv
+pandas
