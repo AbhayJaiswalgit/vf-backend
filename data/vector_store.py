@@ -33,11 +33,23 @@ def _get_client() -> chromadb.PersistentClient:
 # PERFORMANCE FIX: PRE-WARM EMBEDDING MODEL
 # Load the model into RAM immediately when the server boots!
 # =======================================================================
-print("[vector_store] Loading SentenceTransformer model into memory...")
-GLOBAL_EMB_FN = embedding_functions.SentenceTransformerEmbeddingFunction(
-    model_name="all-MiniLM-L6-v2"
+# print("[vector_store] Loading SentenceTransformer model into memory...")
+# GLOBAL_EMB_FN = embedding_functions.SentenceTransformerEmbeddingFunction(
+#     model_name="all-MiniLM-L6-v2"
+# )
+# print("[vector_store] 🚀 Embedding model loaded and ready!")
+
+# def _get_embedding_fn():
+#     return GLOBAL_EMB_FN
+# =======================================================================
+# PERFORMANCE FIX: OUTSOURCE EMBEDDINGS TO HUGGING FACE API
+# =======================================================================
+print("[vector_store] Connecting to Hugging Face Inference API...")
+GLOBAL_EMB_FN = embedding_functions.HuggingFaceEmbeddingFunction(
+    api_key=os.getenv("HF_TOKEN"),
+    model_name="sentence-transformers/all-MiniLM-L6-v2"
 )
-print("[vector_store] 🚀 Embedding model loaded and ready!")
+print("[vector_store] 🚀 Remote Embedding API ready!")
 
 def _get_embedding_fn():
     return GLOBAL_EMB_FN
