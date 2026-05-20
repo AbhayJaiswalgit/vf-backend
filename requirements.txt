@@ -14,3 +14,5 @@ geopy
 pydantic
 python-dotenv
 pandas
+chromadb
+huggingface-hub
